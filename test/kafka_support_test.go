@@ -12,7 +12,7 @@ import (
 // createTopic creates a topic with one partition, so each test has a topic of its own.
 func createTopic(t *testing.T, brokers []string, topic string) {
 	t.Helper()
-	client, err := kgo.NewClient(kgo.SeedBrokers(brokers...))
+	client, err := kgo.NewClient(kgo.SeedBrokers(kafkaBrokers()...))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -27,7 +27,7 @@ func createTopic(t *testing.T, brokers []string, topic string) {
 // produce writes one message, with value as its bytes, and waits for the broker to acknowledge it.
 func produce(t *testing.T, brokers []string, topic string, value []byte) {
 	t.Helper()
-	client, err := kgo.NewClient(kgo.SeedBrokers(brokers...), kgo.DefaultProduceTopic(topic))
+	client, err := kgo.NewClient(kgo.SeedBrokers(kafkaBrokers()...), kgo.DefaultProduceTopic(topic))
 	if err != nil {
 		t.Fatal(err)
 	}
