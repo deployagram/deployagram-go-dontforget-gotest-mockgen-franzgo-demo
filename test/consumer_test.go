@@ -53,7 +53,7 @@ func givenApplicationIsRunning(t *testing.T, topic string, mailer dontforget.Ema
 		Brokers:  brokers,
 		Topic:    topic,
 		Group:    consumerGroup,
-		Registry: registry(),
+		Registry: schemaRegistry(),
 		Mailer:   mailer,
 	})
 	if err != nil {
@@ -64,7 +64,7 @@ func givenApplicationIsRunning(t *testing.T, topic string, mailer dontforget.Ema
 
 func whenMessageArrivesOnKafka(t *testing.T, topic string) {
 	t.Helper()
-	value, err := registry().Encode(context.Background(), schemaIDFor(t, topic), sampleSuggestion)
+	value, err := schemaRegistry().Encode(context.Background(), schemaIDFor(t, topic), sampleSuggestion)
 	if err != nil {
 		t.Fatal(err)
 	}
